@@ -1,0 +1,48 @@
+create or replace view DV360_Base as
+with migration_config as (select '2026-09-01'::date as migration_date)
+select
+    left(creative,7) as Prisma
+    ,date
+    ,insertion_order as campaign
+    ,line_item
+    ,NULL as site_cm360
+    ,advertiser
+    ,creative as placement
+    ,'DV360' as Data_Source
+    ,NULL as DCM_Impressions --10
+    ,NULL as DCM_Clicks --11
+    ,NULL as First_Quartile_Completions --12
+    ,NULL as Midpoint_Completions --13
+    ,NULL as Third_Quartile_Completions --14
+    ,NULL as Video_Completions --15
+    ,sum(impressions) AS Impressions_DV360
+    ,sum(clicks) AS Clicks_DV360
+    ,sum(revenue_adv_currency) as revenue_adv_currency --27
+    ,sum(media_cost_advertiser_currency) as media_cost --28
+    ,sum(first_quartile_views_video) AS First_Quartile_Completions
+    ,sum(midpoint_views_video) AS Midpoint_Completions
+    ,sum(third_quartile_views_video) AS Third_Quartile_Completions
+    ,sum(complete_views_video) AS Video_Completions
+    ,sum(active_view_measurable_impressions) as Measured_Impression
+    ,sum(active_view_viewable_impressions) as Viewable_Impression
+    ,NULL as Authentic_Ads --31
+    ,NULL as Blocks --32
+    ,NULL as Measured_Impressions --33
+    ,NULL as Monitored_Ads --34
+    ,NULL as "Requests" --35
+    ,NULL as Unique_Incidents --36
+    ,NULL as Viewable_Impressions --37
+    ,NULL as Fraud_SIVT_Free_Ads --38
+    ,NULL as In_Geo_Ads --39
+
+from HORIZON_ANALYTICS_RAW_PROD.PMG.DV360_API_STANDARD_REPORTING
+where date >= migration_date
+and advertiser like '%Revlon%'
+       or advertiser LIKE '%Almay%'
+	or advertiser LIKE '%American Crew%'
+	or advertiser LIKE '%Curve%'
+	or advertiser LIKE '%Elizabeth%'
+	or advertiser LIKE '%Mitchum%'
+	or advertiser LIKE '%Tools%'
+group by all;
+
