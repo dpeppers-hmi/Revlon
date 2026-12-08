@@ -1,0 +1,105 @@
+create or replace view DCM_Base as
+with migration_config as (select '2026-09-01'::date as migration_date)
+select
+    left(placement,7) as Prisma
+    ,date
+    ,campaign as Campaign_DCM
+    ,site_cm360
+    ,advertiser
+    ,placement
+    ,'DCM' as Data_Source
+    --filtering to just not set for impressions, clicks, non comversion data
+    ,sum(case when activity = '(not set)' then impressions end) as Impressions_DCM
+    ,sum(case when activity = '(not set)' then clicks end) as Clicks_DCM
+    ,sum(case when activity = '(not set)' then video_first_quartile_completions end) as First_Quartile_Completions
+    ,sum(case when activity = '(not set)' then video_midpoints end) as Midpoint_Completions
+    ,sum(case when activity = '(not set)' then video_third_quartile_completions end) as Third_Quartile_Completions
+    ,sum(case when activity = '(not set)' then video_completions end) as Video_Completions
+    --filtering to the appropriate activities for conversion data
+    ,sum(case when activity = '10_ EA Serums' then total_conversions end) as "EA Serums: Total Conversions"
+    ,sum(case when activity = '10_ EA Serums' then click_through_conversions end) as "EA Serums: Click-Through Conversions"
+    ,sum(case when activity = '10_ EA Serums' then view_through_conversions end) as "EA Serums: View-Through Conversions"
+    ,sum(case when activity = '11_EA Advanced Light' then total_conversions end) as "EA Advanced Light: Total Conversions"
+    ,sum(case when activity = '11_EA Advanced Light' then click_through_conversions end) as "EA Advanced Light: Click-Through Conversions"
+    ,sum(case when activity = '11_EA Advanced Light' then view_through_conversions end) as "EA Advanced Light: View-Through Conversions"
+    ,sum(case when activity = '12_EA Virtual Store' then total_conversions end) as "EA Virtual Store: Total Conversions"
+    ,sum(case when activity = '12_EA Virtual Store' then click_through_conversions end) as "EA Virtual Store: Click-Through Conversions"
+    ,sum(case when activity = '12_EA Virtual Store' then view_through_conversions end) as "EA Virtual Store: View-Through Conversions"
+    ,sum(case when activity = '17_Offers' then total_conversions end) as "Offers: Total Conversions"
+    ,sum(case when activity = '17_Offers' then click_through_conversions end) as "Offers: Click-Through Conversions"
+    ,sum(case when activity = '17_Offers' then view_through_conversions end) as "Offers: View-Through Conversions"
+    ,sum(case when activity = '1_EA Homepage' then total_conversions end) as "EA Homepage: Total Conversions"
+    ,sum(case when activity = '1_EA Homepage' then click_through_conversions end) as "EA Homepage: Click-Through Conversions"
+    ,sum(case when activity = '1_EA Homepage' then view_through_conversions end) as "EA Homepage: View-Through Conversions"
+    ,sum(case when activity = '2_Skincare' then total_conversions end) as "Skincare: Total Conversions"
+    ,sum(case when activity = '2_Skincare' then click_through_conversions end) as "Skincare: Click-Through Conversions"
+    ,sum(case when activity = '2_Skincare' then view_through_conversions end) as "Skincare: View-Through Conversions"
+    ,sum(case when activity = '3_Sign In' then total_conversions end) as "Sign In: Total Conversions"
+    ,sum(case when activity = '3_Sign In' then click_through_conversions end) as "Sign In: Click-Through Conversions"
+    ,sum(case when activity = '3_Sign In' then view_through_conversions end) as "Sign In: View-Through Conversions"
+    ,sum(case when activity = '4_Register' then total_conversions end) as "Register: Total Conversions"
+    ,sum(case when activity = '4_Register' then click_through_conversions end) as "Register: Click-Through Conversions"
+    ,sum(case when activity = '4_Register' then view_through_conversions end) as "Register: View-Through Conversions"
+    ,sum(case when activity = '5_Add To Bag Button' then total_conversions end) as "Add To Bag Button: Total Conversions"
+    ,sum(case when activity = '5_Add To Bag Button' then click_through_conversions end) as "Add To Bag Button: Click-Through Conversions"
+    ,sum(case when activity = '5_Add To Bag Button' then view_through_conversions end) as "Add To Bag Button: View-Through Conversions"
+    ,sum(case when activity = '6_Shopping Bag Page' then total_conversions end) as "Shopping Bag Page: Total Conversions"
+    ,sum(case when activity = '6_Shopping Bag Page' then click_through_conversions end) as "Shopping Bag Page: Click-Through Conversions"
+    ,sum(case when activity = '6_Shopping Bag Page' then view_through_conversions end) as "Shopping Bag Page: View-Through Conversions"
+    ,sum(case when activity = '7_Checkout' then total_conversions end) as "Checkout: Total Conversions"
+    ,sum(case when activity = '7_Checkout' then click_through_conversions end) as "Checkout: Click-Through Conversions"
+    ,sum(case when activity = '7_Checkout' then view_through_conversions end) as "Checkout: View-Through Conversions"
+    ,sum(case when activity = '9_EA Ceramide' then total_conversions end) as "EA Ceramide: Total Conversions"
+    ,sum(case when activity = '9_EA Ceramide' then click_through_conversions end) as "EA Ceramide: Click-Through Conversions"
+    ,sum(case when activity = '9_EA Ceramide' then view_through_conversions end) as "EA Ceramide: View-Through Conversions"
+    --filtering to the appropriate activities for revenue data
+    ,sum(case when activity = '10_ EA Serums' then total_revenue end) as "EA Serums: Total Revenue"
+    ,sum(case when activity = '10_ EA Serums' then click_through_revenue end) as "EA Serums: Click-Through Revenue"
+    ,sum(case when activity = '10_ EA Serums' then view_through_revenue end) as "EA Serums: View-Through Revenue"
+    ,sum(case when activity = '11_EA Advanced Light' then total_revenue end) as "EA Advanced Light: Total Revenue"
+    ,sum(case when activity = '11_EA Advanced Light' then click_through_revenue end) as "EA Advanced Light: Click-Through Revenue"
+    ,sum(case when activity = '11_EA Advanced Light' then view_through_revenue end) as "EA Advanced Light: View-Through Revenue"
+    ,sum(case when activity = '12_EA Virtual Store' then total_revenue end) as "EA Virtual Store: Total Revenue"
+    ,sum(case when activity = '12_EA Virtual Store' then click_through_revenue end) as "EA Virtual Store: Click-Through Revenue"
+    ,sum(case when activity = '12_EA Virtual Store' then view_through_revenue end) as "EA Virtual Store: View-Through Revenue"
+    ,sum(case when activity = '17_Offers' then total_revenue end) as "Offers: Total Revenue"
+    ,sum(case when activity = '17_Offers' then click_through_revenue end) as "Offers: Click-Through Revenue"
+    ,sum(case when activity = '17_Offers' then view_through_revenue end) as "Offers: View-Through Revenue"
+    ,sum(case when activity = '1_EA Homepage' then total_revenue end) as "EA Homepage: Total Revenue"
+    ,sum(case when activity = '1_EA Homepage' then click_through_revenue end) as "EA Homepage: Click-Through Revenue"
+    ,sum(case when activity = '1_EA Homepage' then view_through_revenue end) as "EA Homepage: View-Through Revenue"
+    ,sum(case when activity = '2_Skincare' then total_revenue end) as "Skincare: Total Revenue"
+    ,sum(case when activity = '2_Skincare' then click_through_revenue end) as "Skincare: Click-Through Revenue"
+    ,sum(case when activity = '2_Skincare' then view_through_revenue end) as "Skincare: View-Through Revenue"
+    ,sum(case when activity = '3_Sign In' then total_revenue end) as "Sign In: Total Revenue"
+    ,sum(case when activity = '3_Sign In' then click_through_revenue end) as "Sign In: Click-Through Revenue"
+    ,sum(case when activity = '3_Sign In' then view_through_revenue end) as "Sign In: View-Through Revenue"
+    ,sum(case when activity = '4_Register' then total_revenue end) as "Register: Total Revenue"
+    ,sum(case when activity = '4_Register' then click_through_revenue end) as "Register: Click-Through Revenue"
+    ,sum(case when activity = '4_Register' then view_through_revenue end) as "Register: View-Through Revenue"
+    ,sum(case when activity = '5_Add To Bag Button' then total_revenue end) as "Add To Bag Button: Total Revenue"
+    ,sum(case when activity = '5_Add To Bag Button' then click_through_revenue end) as "Add To Bag Button: Click-Through Revenue"
+    ,sum(case when activity = '5_Add To Bag Button' then view_through_revenue end) as "Add To Bag Button: View-Through Revenue"
+    ,sum(case when activity = '6_Shopping Bag Page' then total_revenue end) as "Shopping Bag Page: Total Revenue"
+    ,sum(case when activity = '6_Shopping Bag Page' then click_through_revenue end) as "Shopping Bag Page: Click-Through Revenue"
+    ,sum(case when activity = '6_Shopping Bag Page' then view_through_revenue end) as "Shopping Bag Page: View-Through Revenue"
+    ,sum(case when activity = '7_Checkout' then total_revenue end) as "Checkout: Total Revenue"
+    ,sum(case when activity = '7_Checkout' then click_through_revenue end) as "Checkout: Click-Through Revenue"
+    ,sum(case when activity = '7_Checkout' then view_through_revenue end) as "Checkout: View-Through Revenue"
+    ,sum(case when activity = '9_EA Ceramide' then total_revenue end) as "EA Ceramide: Total Revenue"
+    ,sum(case when activity = '9_EA Ceramide' then click_through_revenue end) as "EA Ceramide: Click-Through Revenue"
+    ,sum(case when activity = '9_EA Ceramide' then view_through_revenue end) as "EA Ceramide: View-Through Revenue"
+    
+from horizon_analytics_raw_prod.pmg.cm360_api_standard_reporting
+
+--filtering to just HX and to the appropriate dates
+where (site_cm360 ILIKE 'HX%' or site_cm360 LIKE 'HX_DBM')
+and (advertiser like '%Revlon%'
+	or advertiser LIKE '%Almay%'
+	or advertiser LIKE '%American Crew%'
+	or advertiser LIKE '%Curve%'
+	or advertiser LIKE '%Elizabeth%'
+	or advertiser LIKE '%Mitchum%'
+	or advertiser LIKE '%Tools%')
+and date >= migration_date
+group by all;
