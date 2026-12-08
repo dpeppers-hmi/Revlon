@@ -1,0 +1,26 @@
+create or replace view DV_Base as
+with migration_config as (select '2026-09-01'::date as migration_date)
+select
+    left(placement_name,7) as Prisma
+    ,date
+    ,campaign_name AS Campaign_DV
+    ,placement_name as placement
+    ,'DV' as Data_Source
+   ,sum(authentic_ads) as Authentic_Ads
+    ,sum(blocks) as Blocks
+    ,sum(measured_impressions) as Measured_Impressions
+    ,sum(monitored_ads) as Monitored_Ads
+    ,sum(requests) as "Requests"
+    ,sum(unique_incidents) as Unique_Incidents
+    ,sum(VIEWABLE_IMPRESSIONS) as Viewable_Impressions
+    ,sum(fraud_sivt_free_ads) as Fraud_SIVT_Free_Ads 
+    ,sum(in_geo_ads) as In_Geo_Ads
+    ,sum(filters) as Filter
+    ,sum(evaluations) as Evaluations
+
+from horizon_analytics_raw_prod.pmg.doubleverify_standard_reporting
+
+where date >= migration_date
+    and advertiser_name like '%Revlon%'
+    and Prisma like 'P%'
+group by date, placement, Prisma, campaign_DV; 
