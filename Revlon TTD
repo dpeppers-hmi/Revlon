@@ -1,0 +1,41 @@
+create or replace view TTD_Base as
+with migration_config as (select '2026-09-01'::date as migration_date)
+select
+    left(creative,7) as Prisma
+    ,date
+    ,campaign
+    ,advertiser
+    ,creative as Placement
+    ,'TTD' as Data_Source
+    ,sum(advertiser_cost_adv_currency) AS Spend_TTD
+    ,sum(impressions) AS Impressions_TTD
+    ,sum(clicks) AS Clicks_TTD
+    ,SUM(click_conversion_01) AS Pixel_Click_TTD_01
+    ,SUM(click_conversion_02) AS Pixel_Click_TTD_02
+    ,SUM(click_conversion_03) AS Pixel_Click_TTD_03
+    ,SUM(click_conversion_04) AS Pixel_Click_TTD_04
+    ,SUM(click_conversion_05) AS Pixel_Click_TTD_05
+    ,SUM(click_conversion_06) AS Pixel_Click_TTD_06
+    ,SUM(click_conversion_07) AS Pixel_Click_TTD_07
+    ,SUM(click_conversion_08) AS Pixel_Click_TTD_08
+    ,SUM(click_conversion_09) AS Pixel_Click_TTD_09
+    ,SUM(click_conversion_10) AS Pixel_Click_TTD_10
+    ,SUM(click_conversion_11) AS Pixel_Click_TTD_11
+    ,SUM(click_conversion_12) AS Pixel_Click_TTD_12
+    ,SUM(click_conversion_revenue_01) AS Pixel_Revenue_TTD_01
+    ,SUM(click_conversion_revenue_02) AS Pixel_Revenue_TTD_02
+    ,SUM(click_conversion_revenue_03) AS Pixel_Revenue_TTD_03
+    ,SUM(click_conversion_revenue_04) AS Pixel_Revenue_TTD_04
+    ,SUM(click_conversion_revenue_05) AS Pixel_Revenue_TTD_05
+    ,SUM(click_conversion_revenue_06) AS Pixel_Revenue_TTD_06
+    ,SUM(click_conversion_revenue_07) AS Pixel_Revenue_TTD_07
+    ,SUM(click_conversion_revenue_08) AS Pixel_Revenue_TTD_08
+    ,SUM(click_conversion_revenue_09) AS Pixel_Revenue_TTD_09
+    ,SUM(click_conversion_revenue_10) AS Pixel_Revenue_TTD_10
+    ,SUM(click_conversion_revenue_11) AS Pixel_Revenue_TTD_11
+    ,SUM(click_conversion_revenue_12) AS Pixel_Revenue_TTD_12
+
+from HORIZON_ANALYTICS_RAW_PROD.PMG.TTD_STANDARD_HMI_PARTNERS_EST_REPORT
+where date >= migration_date
+and advertiser like '%Revlon%'
+group by all;
