@@ -1,0 +1,35 @@
+create or replace view Walmart_Base as
+with migration_config as (select '2026-09-01'::date as migration_date)
+select
+    left(creative,7) as Prisma
+    ,report_date as Date
+    ,campaign
+    ,advertiser
+    ,creative as Placement
+    ,'Walmart' as Data_Source
+    ,sum(advertiser_cost_adv_currency) AS Advertiser_Cost
+    ,sum(media_cost_adv_currency) AS Media_Cost
+    ,sum(PARTNER_COST_ADV_CURRENCY) AS Partner_Cost
+    ,sum(impressions) AS Impressions_Walmart
+    ,sum(clicks) AS Clicks_Walmart
+    ,SUM(featured_conversions_delivery) AS "Featured Delivery Conversions_WMT"
+    ,SUM(featured_conversions_pickup) AS "Featured Pickup Conversions_WMT"
+    ,SUM(featured_conversions_store) AS "Featured Store Conversions_WMT"
+    ,SUM(featured_conversions_walmart) AS "Featured Walmart Conversions_WMT"
+    ,SUM(featured_sales_delivery) AS "Featured Delivery Sales_WMT"
+    ,SUM(featured_sales_pickup) AS "Featured Pickup Sales_WMT"
+    ,SUM(featured_sales_store) AS "Featured Store Sales_WMT"
+    ,SUM(featured_sales_walmart) AS "Featured Walmart Sales_WMT"
+    ,SUM(halo_conversions_delivery) AS "Halo Delivery Conversions_WMT"
+    ,SUM(halo_conversions_pickup) AS "Halo Pickup Conversions_WMT"
+    ,SUM(halo_conversions_store) AS "Halo Store Conversions_WMT"
+    ,SUM(halo_conversions_walmart) AS "Halo Walmart Conversions_WMT"
+    ,SUM(halo_sales_delivery) AS "Halo Delivery Sales_WMT"
+    ,SUM(halo_sales_pickup) AS "Halo Pickup Sales_WMT"
+    ,SUM(halo_sales_store) AS "Halo Store Sales_WMT"
+    ,SUM(halo_sales_walmart) AS "Halo Walmart Sales_WMT"
+
+from horizon_analytics_raw_prod.revlon.walmart_email_delivery
+where date >= migration_date
+and advertiser like '%Revlon%'
+group by all;
